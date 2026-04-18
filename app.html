@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Social Media Campaign Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f4c81 0%, #1d7a8c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #06b6d4;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85bdc5;
+            font-size: 1.1rem;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            padding: 25px;
+            background: #eef7fb;
+            border-radius: 15px;
+            border-left: 5px solid #06b6d4;
+        }
+
+        .section h2 {
+            color: #045d75;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .mood-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mood-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .mood-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .mood-btn.active {
+            border-color: #06b6d4;
+            background: #06b6d4;
+            color: white;
+        }
+
+        .slider-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #764ba2;
+            transform: scale(1.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb:hover {
+            background: #764ba2;
+            transform: scale(1.2);
+        }
+
+        .slider-value {
+            color: #667eea;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .results-section {
+            grid-column: 1 / -1;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+            border-radius: 15px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .results-section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .recommendation {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .recommendation strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .recommendation p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .preview-image {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            background: #999;
+        }
+
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0%) brightness(100%) contrast(100%) saturate(100%) sepia(0%);
+            transition: filter 0.3s ease;
+        }
+
+        .filter-info {
+            margin-top: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            grid-column: 1 / -1;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4 0%, #047d8b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .footer-links a {
+            color: #045d75;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏟️ Sports Campaign Editor</h1>
+            <p class="subtitle">Design high-impact sports social media campaigns for fans and brands</p>
+        </header>
+
+        <div class="content">
+            <!-- Campaign Selection -->
+            <div class="section">
+                <h2>Select a Campaign Style</h2>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="highlight">🏆 Highlight Reel</button>
+                    <button class="mood-btn" data-mood="fanbuzz">📣 Fan Buzz</button>
+                    <button class="mood-btn" data-mood="lockerroom">🛡️ Locker Room Story</button>
+                    <button class="mood-btn" data-mood="gameday">🔥 Game Day Heat</button>
+                    <button class="mood-btn" data-mood="brandspotlight">🌟 Brand Spotlight</button>
+                    <button class="mood-btn" data-mood="trending">🎯 Trending Challenge</button>
+                </div>
+            </div>
+
+            <!-- Intensity Sliders -->
+            <div class="section">
+                <h2>Adjust Settings</h2>
+                
+                <div class="slider-group">
+                    <label for="contrast">Contrast: <span class="slider-value" id="contrastValue">50%</span></label>
+                    <input type="range" id="contrast" min="0" max="200" value="100">
+                </div>
+
+                <div class="slider-group">
+                    <label for="saturation">Color Saturation: <span class="slider-value" id="saturationValue">100%</span></label>
+                    <input type="range" id="saturation" min="0" max="200" value="100">
+                </div>
+
+                <div class="slider-group">
+                    <label for="brightness">Brightness: <span class="slider-value" id="brightnessValue">100%</span></label>
+                    <input type="range" id="brightness" min="0" max="200" value="100">
+                </div>
+
+                <div class="slider-group">
+                    <label for="sepia">Sepia Effect: <span class="slider-value" id="sepiaValue">0%</span></label>
+                    <input type="range" id="sepia" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="results-section">
+                <h2>💡 Campaign Recommendations</h2>
+                <div id="recommendations"></div>
+                
+                <div class="preview-image">
+                    <img id="previewImg" src="images/hockey.jpg.webp" alt="Hockey sports campaign preview for social media">
+                </div>
+                <div class="filter-info" id="filterInfo">
+                    <strong>Current filters applied:</strong><br>Use the sliders to tailor campaign visuals for maximum fan impact.
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="applyPreset()">Apply Preset</button>
+            <button class="btn-secondary" onclick="resetAll()">Reset</button>
+        </div>
+
+        <div class="footer-links">
+            <a href="hobby.html">← Back to Sports Social Media</a>
+            <a href="index.html">← Main Portfolio</a>
+        </div>
+    </div>
+
+    <script>
+        // Campaign presets
+        const moodPresets = {
+            highlight: {
+                name: 'Highlight Reel',
+                brightness: 115,
+                contrast: 140,
+                saturation: 130,
+                sepia: 0,
+                recommendations: [
+                    'Use strong contrast to emphasize action',
+                    'Boost saturation for bold team colors',
+                    'Keep brightness high for fast-paced highlights',
+                    'Perfect for game recaps and highlight clips',
+                    'Add dynamic captions to increase shares'
+                ]
+            },
+            fanbuzz: {
+                name: 'Fan Buzz',
+                brightness: 110,
+                contrast: 120,
+                saturation: 140,
+                sepia: 0,
+                recommendations: [
+                    'Increase saturation to amplify team spirit',
+                    'Use bright visuals for social stories',
+                    'Keep contrast balanced for mobile viewing',
+                    'Perfect for fan polls and live reactions',
+                    'Add hashtags to boost audience engagement'
+                ]
+            },
+            lockerroom: {
+                name: 'Locker Room Story',
+                brightness: 100,
+                contrast: 110,
+                saturation: 100,
+                sepia: 15,
+                recommendations: [
+                    'Use subtle warmth for authentic storytelling',
+                    'Maintain natural contrast for behind-the-scenes shots',
+                    'Add a light sepia tone for nostalgic feel',
+                    'Perfect for athlete interviews and training clips',
+                    'Highlight emotional moments to build loyalty'
+                ]
+            },
+            gameday: {
+                name: 'Game Day Heat',
+                brightness: 120,
+                contrast: 150,
+                saturation: 150,
+                sepia: 0,
+                recommendations: [
+                    'Maximize energy with high saturation',
+                    'Boost contrast for intense game visuals',
+                    'Use bold colors for exciting matchday content',
+                    'Perfect for countdown posts and live updates',
+                    'Capture peak moments to drive real-time engagement'
+                ]
+            },
+            brandspotlight: {
+                name: 'Brand Spotlight',
+                brightness: 105,
+                contrast: 115,
+                saturation: 120,
+                sepia: 5,
+                recommendations: [
+                    'Create polished visuals for sponsorship stories',
+                    'Use soft contrast to highlight logos clearly',
+                    'Enhance saturation for brand colors',
+                    'Perfect for partnership announcements and product showcases',
+                    'Keep imagery clean and professional'
+                ]
+            },
+            trending: {
+                name: 'Trending Challenge',
+                brightness: 110,
+                contrast: 130,
+                saturation: 140,
+                sepia: 0,
+                recommendations: [
+                    'Use vibrant tones to match current trends',
+                    'Increase contrast for eye-catching videos',
+                    'Boost saturation for social feed appeal',
+                    'Perfect for challenge posts and viral formats',
+                    'Add quick call-to-actions to encourage shares'
+                ]
+            }
+        };
+
+        let selectedMood = null;
+
+        // Initialize event listeners
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                selectedMood = this.dataset.mood;
+                updateRecommendations();
+            });
+        });
+
+        // Slider updates
+        document.getElementById('contrast').addEventListener('input', function() {
+            document.getElementById('contrastValue').textContent = this.value + '%';
+            updatePreview();
+        });
+
+        document.getElementById('saturation').addEventListener('input', function() {
+            document.getElementById('saturationValue').textContent = this.value + '%';
+            updatePreview();
+        });
+
+        document.getElementById('brightness').addEventListener('input', function() {
+            document.getElementById('brightnessValue').textContent = this.value + '%';
+            updatePreview();
+        });
+
+        document.getElementById('sepia').addEventListener('input', function() {
+            document.getElementById('sepiaValue').textContent = this.value + '%';
+            updatePreview();
+        });
+
+        function updateRecommendations() {
+            const recommendationsDiv = document.getElementById('recommendations');
+            recommendationsDiv.innerHTML = '';
+
+            if (selectedMood) {
+                const mood = moodPresets[selectedMood];
+                const title = document.createElement('p');
+                title.style.fontWeight = '700';
+                title.style.color = '#06b6d4';
+                title.style.marginBottom = '15px';
+                title.textContent = '✓ ' + mood.name;
+                recommendationsDiv.appendChild(title);
+
+                mood.recommendations.forEach(rec => {
+                    const recDiv = document.createElement('div');
+                    recDiv.className = 'recommendation';
+                    recDiv.innerHTML = '<strong>→</strong><p>' + rec + '</p>';
+                    recommendationsDiv.appendChild(recDiv);
+                });
+            } else {
+                recommendationsDiv.innerHTML = '<div class="recommendation"><p>Select a campaign style to see recommendations</p></div>';
+            }
+        }
+
+        function updatePreview() {
+            const contrast = document.getElementById('contrast').value;
+            const saturation = document.getElementById('saturation').value;
+            const brightness = document.getElementById('brightness').value;
+            const sepia = document.getElementById('sepia').value;
+
+            const img = document.getElementById('previewImg');
+            img.style.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) sepia(${sepia}%)`;
+
+            // Update filter info
+            const filterInfo = document.getElementById('filterInfo');
+            filterInfo.innerHTML = `
+                <strong>Current Filters Applied:</strong><br>
+                Brightness: ${brightness}% | Contrast: ${contrast}% | Saturation: ${saturation}% | Sepia: ${sepia}%
+            `;
+        }
+
+        function applyPreset() {
+            if (!selectedMood) {
+                alert('Please select a mood first!');
+                return;
+            }
+
+            const preset = moodPresets[selectedMood];
+            document.getElementById('brightness').value = preset.brightness;
+            document.getElementById('contrast').value = preset.contrast;
+            document.getElementById('saturation').value = preset.saturation;
+            document.getElementById('sepia').value = preset.sepia;
+
+            // Update all sliders
+            document.getElementById('brightnessValue').textContent = preset.brightness + '%';
+            document.getElementById('contrastValue').textContent = preset.contrast + '%';
+            document.getElementById('saturationValue').textContent = preset.saturation + '%';
+            document.getElementById('sepiaValue').textContent = preset.sepia + '%';
+
+            updatePreview();
+            alert('Preset applied! Check the preview image.');
+        }
+
+        function resetAll() {
+            // Reset all sliders
+            document.getElementById('brightness').value = 100;
+            document.getElementById('contrast').value = 100;
+            document.getElementById('saturation').value = 100;
+            document.getElementById('sepia').value = 0;
+
+            // Update all labels
+            document.getElementById('brightnessValue').textContent = '100%';
+            document.getElementById('contrastValue').textContent = '100%';
+            document.getElementById('saturationValue').textContent = '100%';
+            document.getElementById('sepiaValue').textContent = '0%';
+
+            // Remove active mood
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('active'));
+            selectedMood = null;
+
+            updatePreview();
+            updateRecommendations();
+        }
+
+        // Initial recommendations
+        updateRecommendations();
+    </script>
+</body>
+</html>
